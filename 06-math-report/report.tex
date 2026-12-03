@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\input{stats.tex}
+
+\title{Lab Equipment Utilization Report}
+\author{Deepak Raj Vinoj Rajishree}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+This report is generated automatically. Equipment data is exported from the
+MySQL database \texttt{labdb} (LAMP checkout app), analyzed in R, and typeset
+with \LaTeX.
+
+\section{Utilization}
+Utilization rate is defined as
+\begin{equation}
+  U = \frac{N_{\text{checked out}}}{N_{\text{total}}} \times 100\%
+\end{equation}
+With $N_{\text{total}} = \TotalItems$ and $N_{\text{checked out}} = \CheckedOut$,
+current utilization is $U = \Utilization\%$.
+
+\section{Inventory by Category}
+\begin{table}[h]
+  \centering
+  \input{summary_table.tex}
+  \caption{Equipment count by category and status.}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{equipment_chart.png}
+  \caption{Equipment by category and status (generated in R).}
+\end{figure}
+
+\end{document}

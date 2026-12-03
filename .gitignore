@@ -1,0 +1,24 @@
+# Secrets - never commit
+.env
+*.pass
+.labdb_pass
+.labbackup_pass
+config.php
+backup.cnf
+*.pem
+*.key
+.aws/
+credentials
+
+# Backups / data
+*.sql.gz
+
+# Node
+node_modules/
+*.log
+
+# LaTeX build artifacts
+*.aux
+*.out
+*.toc
+*.synctex.gz

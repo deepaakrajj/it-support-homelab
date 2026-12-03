@@ -1,0 +1,3 @@
+[mysqldump]
+user=labbackup
+password=CHANGE_ME
