@@ -41,6 +41,15 @@ else
     rm -f "$FILE"
 fi
 
+# 2b. Offsite copy to S3 (least-privilege IAM user: upload-only)
+S3_BUCKET="labdb-backups-ACCOUNT_ID"
+if [[ -f "$FILE" ]] && AWS_SHARED_CREDENTIALS_FILE=/etc/labapp/aws-backup.credentials \
+     aws s3 cp "$FILE" "s3://$S3_BUCKET/backups/$(basename "$FILE")" --region us-east-2 --only-show-errors; then
+    log "OK: uploaded to s3://$S3_BUCKET/backups/"
+else
+    log "ERROR: S3 upload failed"
+fi
+
 # 3. Retention: keep newest $KEEP
 ls -1t "$BACKUP_DIR"/${DB}-*.sql.gz 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r old; do
     rm -f "$old" && log "Removed old backup: $old"
