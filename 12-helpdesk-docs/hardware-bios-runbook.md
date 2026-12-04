@@ -53,7 +53,7 @@ POST runs before the OS: checks CPU, RAM, GPU, storage. **Beep/LED codes vary by
 - **Monitor/peripherals:** test known-good cable/port first; check display input source
 - **Moving equipment:** use carts for heavy items; lift with legs (role requires up to 40 lbs)
 
-## 6. Verified on My Machine (Acer Predator PHN16S-71)
+## 6. Verified on My Machine (my laptop)
 - BIOS: **INSYDE Corp. V1.26** (via `Get-CimInstance Win32_BIOS` in `08-macos-windows-admin/win_admin.ps1`)
 - Boot mode **UEFI**, Secure Boot state checked in `msinfo32`
 - **Intel VT-x enabled** in BIOS → required for WSL2, Docker, and VMware used in this homelab

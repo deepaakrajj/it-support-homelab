@@ -1,9 +1,11 @@
 # IT Support Homelab
 
-Hands-on homelab covering the day-to-day work of a computing support specialist: Linux administration, LAMP web apps, shell automation, containers, REST APIs, AWS, macOS/Windows administration, math/statistical software, hardware troubleshooting, and help desk documentation.
+Hands-on homelab covering the work of a computing support specialist: Linux administration, LAMP web apps, shell automation, containers, REST APIs, AWS, macOS/Windows administration, math/statistical software, hardware troubleshooting, and help desk documentation.
 
 **Author:** Deepak Raj Vinoj Rajishree – MS Computer Science (Cybersecurity), Arizona State University
-**Environment:** Windows 11 + WSL2 (Ubuntu 26.04, systemd) on an Acer Predator; AWS (us-east-2); GitHub Actions macOS/Windows runners
+**Environment:** Windows 11 + WSL2 (Ubuntu 26.04, systemd); AWS (us-east-2); GitHub Actions macOS/Windows runners
+
+> **Security highlights:** least privilege everywhere (DB users, upload-only IAM user), SQLi/XSS/CSRF defenses, log analysis that caught scanner probes and an exposed config file, private S3 behind CloudFront OAC, API throttling, leaked-key rotation, Docker/ufw bypass mitigated.
 
 | # | Project | Tools |
 |---|---|---|
@@ -17,7 +19,8 @@ Hands-on homelab covering the day-to-day work of a computing support specialist:
 | 08 | [macOS + Windows admin](08-macos-windows-admin) | Bash (macOS), PowerShell, GitHub Actions |
 | 09 | [Server health check](09-python-admin) | Python |
 | 10 | [MATLAB-compatible analysis](10-matlab-octave) | GNU Octave |
-| 13 | [Help desk docs](13-helpdesk-docs) | Tickets, ASU email KB, hardware/BIOS runbook |
+| 11 | [Math & statistical software](11-math-software) | Stata, SAS, Maple, Mathematica, R |
+| 12 | [Help desk docs](12-helpdesk-docs) | Tickets, ASU email KB, hardware/BIOS runbook, OS install guide |
 
 ---
 
@@ -50,7 +53,7 @@ PHP + Bootstrap 5 app to list, check out, return, and add lab equipment.
 ![Compose](screenshots/03-docker-compose.png)
 
 ## 04 – AWS
-Budget alert first → private encrypted S3 backups → private S3 site behind **CloudFront (OAC)** → **Lambda + API Gateway** JSON API called live from the site → **VPC + NAT Gateway** built, verified, deleted. Details: [04-aws](04-aws).
+Budget alert first → private encrypted S3 backups → private S3 site behind **CloudFront (OAC)** → **Lambda + API Gateway** JSON API (throttled) called live from the site → **VPC + NAT Gateway** built, verified, deleted. Details: [04-aws](04-aws).
 
 ![Full stack](screenshots/04-aws-full-stack.png)
 ![S3 backup + least privilege](screenshots/04-aws-s3-backup.png)
@@ -70,13 +73,13 @@ MySQL `labdb` → R (chart, table, utilization) → LaTeX PDF with equation, tab
 ![Chart](screenshots/06-latex-report-p2.png)
 
 ## 07 – Perl Log Analyzer
-Top IPs, top pages, status codes, 4xx/5xx – surfaced scanner probes and the exposed `/db.php`.
+Top IPs, top pages, status codes, 4xx/5xx – surfaced scanner probes (`/.env`, `/wp-login.php`) and the exposed `/db.php`.
 
 ![Perl](screenshots/07-perl-log-parser.png)
 
 ## 08 – macOS + Windows Administration
 - `mac_admin.sh` runs on a **real macOS runner** (GitHub Actions): FileVault, Gatekeeper, SIP, firewall, updates, users, launchd, Homebrew – flagged FileVault/SIP/firewall off on the CI VM
-- `win_admin.ps1` on my Windows 11 PC + a Windows runner: OS, hardware, **BIOS version**, disks, Defender, firewall, users, stopped services, hotfixes
+- `win_admin.ps1` on a Windows 11 PC + a Windows runner: OS, hardware, **BIOS version**, disks, Defender, firewall, users, stopped services, hotfixes
 
 ![macOS](screenshots/08-macos-runner.png)
 ![Windows](screenshots/08-windows-local.png)
@@ -93,10 +96,18 @@ Linear regression forecast (`polyfit`, R²), linear system `A\b`, plot export �
 
 ![Octave](screenshots/10-octave-chart.png)
 
-## 13 – Help Desk Documentation
-- [5 resolved tickets](13-helpdesk-docs/helpdesk-tickets.md) in standard ticket format
-- [ASU email setup KB](13-helpdesk-docs/asu-email-setup-kb.md) – Microsoft 365/Outlook, Duo, all platforms + troubleshooting
-- [Hardware / BIOS / POST runbook](13-helpdesk-docs/hardware-bios-runbook.md)
+## 11 – Math & Statistical Software
+Stata `.dta` + SAS `.xpt` conversion and verification (R `haven`), Maple (Maple Learn), Mathematica (Wolfram Cloud). Details: [11-math-software](11-math-software).
+
+![Stata/SAS](screenshots/11-stata-sas-formats.png)
+![Maple](screenshots/11-maple.png)
+![Mathematica](screenshots/11-mathematica.png)
+
+## 12 – Help Desk Documentation
+- [5 resolved tickets](12-helpdesk-docs/helpdesk-tickets.md) in standard ticket format
+- [ASU email setup KB](12-helpdesk-docs/asu-email-setup-kb.md) – Microsoft 365/Outlook, Duo, all platforms + troubleshooting
+- [Hardware / BIOS / POST runbook](12-helpdesk-docs/hardware-bios-runbook.md)
+- [OS install guide](12-helpdesk-docs/os-install-guide.md) – Ubuntu, Windows, macOS + my Ubuntu/Kali dual-boot experience
 
 ---
 
@@ -110,16 +121,10 @@ Linear regression forecast (`polyfit`, R²), linear system `A\b`, plot export �
 | `newgrp` missing (Ubuntu 26.04) | Not installed | `exec su -l $USER` |
 | Docker ports bypass ufw | Docker manages its own iptables | Bind to `127.0.0.1`, no DB port |
 | Octave plot export failed | `octave-cli` falls back to FLTK headless | `octave --no-gui` (qt toolkit) |
+| Stata file failed equality check | `.dta` columns carry format metadata | Compare values with attributes ignored |
 | AWS `CreateBucket` explicit deny (SCP) | Account restricts allowed Regions | Tested Regions → `us-east-2` |
 | AWS access key exposed during setup | Pasted in plain text | **Rotated immediately**, old key deleted |
 | `~/.aws/credentials` world-readable | Default file mode | `chmod 600` |
 
 ## Security Notes
-No secrets in this repo: real credentials live in `/etc/labapp/` (root-only) and git-ignored `.env` files; `*.example` files show the format. Cron runs only while WSL is running.
-
-## 11 – Math & Statistical Software
-Stata `.dta` + SAS `.xpt` conversion (R `haven`), Maple (Maple Learn), Mathematica (Wolfram Cloud). Details: [11-math-software](11-math-software). OS install guide incl. my Ubuntu/Kali dual-boot experience: [13-helpdesk-docs/os-install-guide.md](13-helpdesk-docs/os-install-guide.md).
-
-![Stata/SAS](screenshots/11-stata-sas-formats.png)
-![Maple](screenshots/11-maple.png)
-![Mathematica](screenshots/11-mathematica.png)
+No secrets in this repo (scanned with Gitleaks): real credentials live in `/etc/labapp/` (root-only) and git-ignored `.env` files; `*.example` files show the format. Cron runs only while WSL is running.
