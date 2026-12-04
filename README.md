@@ -116,3 +116,10 @@ Linear regression forecast (`polyfit`, R²), linear system `A\b`, plot export �
 
 ## Security Notes
 No secrets in this repo: real credentials live in `/etc/labapp/` (root-only) and git-ignored `.env` files; `*.example` files show the format. Cron runs only while WSL is running.
+
+## 11 – Math & Statistical Software
+Stata `.dta` + SAS `.xpt` conversion (R `haven`), Maple (Maple Learn), Mathematica (Wolfram Cloud). Details: [11-math-software](11-math-software). OS install guide incl. my Ubuntu/Kali dual-boot experience: [13-helpdesk-docs/os-install-guide.md](13-helpdesk-docs/os-install-guide.md).
+
+![Stata/SAS](screenshots/11-stata-sas-formats.png)
+![Maple](screenshots/11-maple.png)
+![Mathematica](screenshots/11-mathematica.png)
