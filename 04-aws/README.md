@@ -26,6 +26,7 @@ VPC 10.20.0.0/16: public subnet (IGW + NAT) | private subnet (0.0.0.0/0 -> NAT)
 - An access key was accidentally exposed during setup → **rotated immediately** via CLI and the old key deleted
 - Backup credentials in `/etc/labapp/aws-backup.credentials` (`root`, `600`), never in the repo
 - S3 Block Public Access on every bucket; CloudFront bucket policy scoped to one distribution ARN
+- API Gateway throttled (5 req/s, burst 10) since the URL is public in the site code
 - NAT Gateway + Elastic IP deleted right after verification (both bill hourly)
 
 ## Problems hit and fixed
